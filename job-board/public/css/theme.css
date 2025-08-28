@@ -1,0 +1,937 @@
+/* 
+===========================================
+  Job Board - Premium Dark Theme
+  Colors: Black, Blue, Green
+===========================================
+*/
+
+:root {
+    /* Primary Colors */
+    --primary-black: #0a0a0a;
+    --secondary-black: #1a1a1a;
+    --tertiary-black: #2a2a2a;
+    
+    /* Blue Variants */
+    --primary-blue: #0066ff;
+    --secondary-blue: #0052cc;
+    --light-blue: #3399ff;
+    --dark-blue: #003d99;
+    
+    /* Green Variants */
+    --primary-green: #00cc66;
+    --secondary-green: #00b359;
+    --light-green: #33d67a;
+    --dark-green: #009944;
+    
+    /* Neutral Colors */
+    --white: #ffffff;
+    --light-gray: #f8f9fa;
+    --medium-gray: #6c757d;
+    --dark-gray: #343a40;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+    --gradient-dark: linear-gradient(135deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+    --gradient-blue: linear-gradient(45deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+    --gradient-green: linear-gradient(45deg, var(--primary-green) 0%, var(--light-green) 100%);
+}
+
+/* Global Styles */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--gradient-dark);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+    background: var(--primary-black) !important;
+    border-bottom: 3px solid var(--primary-blue);
+    box-shadow: 0 4px 20px rgba(0, 102, 255, 0.3);
+    backdrop-filter: blur(10px);
+    min-height: 70px;
+}
+
+.navbar .navbar-nav {
+    align-items: center;
+}
+
+.navbar .nav-item {
+    margin: 0 0.25rem;
+}
+
+/* User Profile Dropdown */
+.user-dropdown {
+    position: relative;
+}
+
+.user-profile-link {
+    display: flex !important;
+    align-items: center;
+    padding: 0.7rem 1.2rem !important;
+    border-radius: 30px;
+    background: linear-gradient(45deg, rgba(0, 102, 255, 0.15), rgba(0, 204, 102, 0.1));
+    border: 2px solid rgba(0, 102, 255, 0.3);
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+    min-width: 200px;
+    white-space: nowrap;
+}
+
+.user-profile-link:hover {
+    background: linear-gradient(45deg, rgba(0, 102, 255, 0.25), rgba(0, 204, 102, 0.15));
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 25px rgba(0, 102, 255, 0.5);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.user-avatar {
+    color: var(--primary-blue);
+    transition: all 0.3s ease;
+    margin-right: 0.5rem;
+}
+
+.user-profile-link:hover .user-avatar {
+    color: var(--light-blue);
+    text-shadow: 0 0 15px rgba(51, 153, 255, 0.9);
+    transform: scale(1.1);
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--white) !important;
+    margin: 0 !important;
+    font-size: 0.95rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.user-role {
+    background: var(--gradient-blue) !important;
+    border: none;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 102, 255, 0.3);
+}
+
+/* Premium Dropdown */
+.premium-dropdown {
+    background: var(--secondary-black) !important;
+    border: 2px solid var(--primary-blue) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 15px 35px rgba(0, 102, 255, 0.3) !important;
+    backdrop-filter: blur(10px);
+    min-width: 280px;
+    animation: dropdownFadeIn 0.3s ease;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.premium-dropdown .dropdown-header {
+    background: var(--gradient-primary);
+    margin: -0.5rem -1rem 0.5rem -1rem;
+    padding: 1rem;
+    border-radius: 13px 13px 0 0;
+    color: var(--white);
+    border: none;
+}
+
+.premium-dropdown .dropdown-item {
+    color: var(--white) !important;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    margin: 0.2rem 0.5rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.premium-dropdown .dropdown-item small {
+    opacity: 0.7;
+    font-size: 0.65rem;
+    margin-left: auto;
+}
+
+.premium-dropdown .dropdown-item:hover small {
+    opacity: 1;
+    color: var(--light-blue) !important;
+}
+
+.premium-dropdown .dropdown-item:hover {
+    background: var(--gradient-blue) !important;
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 102, 255, 0.3);
+}
+
+.premium-dropdown .dropdown-item:focus {
+    background: var(--gradient-blue) !important;
+    box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.5);
+}
+
+.premium-dropdown .dropdown-item.text-danger:hover {
+    background: linear-gradient(45deg, #dc3545 0%, #ff6b7a 100%) !important;
+}
+
+.premium-dropdown .dropdown-divider {
+    border-color: var(--primary-blue);
+    opacity: 0.3;
+    margin: 0.5rem 0;
+}
+
+/* Enhanced Navbar Brand */
+.navbar-brand {
+    font-weight: 800 !important;
+    font-size: 1.5rem !important;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 10px rgba(0, 102, 255, 0.8));
+}
+
+.navbar-nav .nav-link {
+    color: var(--white) !important;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin: 0 0.2rem;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--light-blue) !important;
+    background: rgba(0, 102, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Mobile Responsive for User Profile */
+@media (max-width: 768px) {
+    .user-profile-link {
+        flex-direction: row;
+        text-align: left;
+        padding: 0.6rem 1rem !important;
+        min-width: 180px;
+    }
+    
+    .user-name {
+        font-size: 0.9rem;
+        margin-left: 0.5rem !important;
+        margin-right: 0.5rem !important;
+    }
+    
+    .user-role {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.4rem;
+    }
+    
+    .premium-dropdown {
+        min-width: 280px;
+        margin-top: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .user-profile-link {
+        min-width: 160px;
+        padding: 0.5rem 0.8rem !important;
+    }
+    
+    .user-name {
+        font-size: 0.85rem;
+    }
+}
+
+/* Force visibility */
+.navbar .user-dropdown {
+    display: block !important;
+    visibility: visible !important;
+}
+
+.navbar .user-profile-link {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.navbar .user-name, .navbar .user-role, .navbar .user-avatar {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Additional Profile Fixes */
+.user-profile-link * {
+    pointer-events: auto !important;
+    z-index: 1000 !important;
+}
+
+.user-dropdown .dropdown-toggle::after {
+    margin-left: 0.5rem;
+    color: var(--primary-blue);
+    font-size: 0.8rem;
+}
+
+/* Profile Text Enhancement */
+.user-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+@media (min-width: 992px) {
+    .user-name {
+        max-width: 200px;
+    }
+}
+
+/* Ensure dropdown works */
+.dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+}
+
+.dropdown-menu {
+    animation: dropdownFadeIn 0.3s ease !important;
+}
+
+/* Additional Profile Enhancement */
+.user-profile-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 25px;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.user-profile-link:hover::before {
+    opacity: 0.2;
+}
+
+/* Online Status Indicator */
+.user-avatar::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--primary-green);
+    border-radius: 50%;
+    bottom: 2px;
+    right: 2px;
+    border: 2px solid var(--primary-black);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 204, 102, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 204, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 204, 102, 0);
+    }
+}
+
+/* Ripple Effect for Profile */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0);
+    animation: rippleEffect 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes rippleEffect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.navbar-nav .nav-link {
+    color: var(--light-gray) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--primary-blue) !important;
+    transform: translateY(-2px);
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--gradient-blue);
+    border: none;
+    color: var(--white);
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
+}
+
+.btn-primary:hover {
+    background: var(--gradient-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 102, 255, 0.6);
+    color: var(--white);
+}
+
+.btn-success {
+    background: var(--gradient-green);
+    border: none;
+    color: var(--white);
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 204, 102, 0.4);
+}
+
+.btn-success:hover {
+    background: linear-gradient(45deg, var(--dark-green) 0%, var(--primary-green) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 204, 102, 0.6);
+    color: var(--white);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    background: transparent;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--gradient-blue);
+    border-color: var(--primary-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4);
+}
+
+.btn-info {
+    background: var(--gradient-primary);
+    border: none;
+    color: var(--white);
+    font-weight: 600;
+}
+
+.btn-danger {
+    background: linear-gradient(45deg, #dc3545 0%, #c82333 100%);
+    border: none;
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* Cards */
+.card {
+    background: var(--secondary-black);
+    border: 1px solid var(--tertiary-black);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 102, 255, 0.2);
+    border-color: var(--primary-blue);
+}
+
+.card-body {
+    color: var(--white);
+}
+
+.card-header {
+    background: var(--tertiary-black);
+    border-bottom: 1px solid var(--primary-blue);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.card-header.bg-primary {
+    background: var(--gradient-blue) !important;
+}
+
+.card-header.bg-success {
+    background: var(--gradient-green) !important;
+}
+
+.card-header.bg-info {
+    background: var(--gradient-primary) !important;
+}
+
+/* Job Cards */
+.job-card {
+    background: var(--secondary-black);
+    border: 1px solid var(--tertiary-black);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.job-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-primary);
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-blue);
+    box-shadow: 0 15px 30px rgba(0, 102, 255, 0.3);
+}
+
+/* Forms */
+.form-control {
+    background: var(--tertiary-black);
+    border: 2px solid var(--tertiary-black);
+    border-radius: 8px;
+    color: var(--white);
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: var(--secondary-black);
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 102, 255, 0.25);
+    color: var(--white);
+}
+
+.form-control::placeholder {
+    color: var(--medium-gray);
+}
+
+.form-label {
+    color: var(--light-gray);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Hero Section */
+.search-section {
+    background: var(--gradient-dark);
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 0;
+}
+
+.search-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(0,102,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+}
+
+.search-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Alerts */
+.alert-info {
+    background: var(--gradient-primary);
+    border: none;
+    color: var(--white);
+    border-radius: 10px;
+}
+
+.alert-warning {
+    background: linear-gradient(45deg, #ffc107 0%, #ff9800 100%);
+    border: none;
+    color: var(--primary-black);
+    border-radius: 10px;
+}
+
+.alert-success {
+    background: var(--gradient-green);
+    border: none;
+    color: var(--white);
+    border-radius: 10px;
+}
+
+/* Demo Accounts Specific */
+.account-card {
+    background: var(--secondary-black);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.account-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+}
+
+.account-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 102, 255, 0.3);
+}
+
+.copy-btn {
+    background: var(--tertiary-black);
+    border: 1px solid var(--primary-blue);
+    color: var(--primary-blue);
+    transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+/* Features List */
+.features-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--tertiary-black);
+    transition: all 0.3s ease;
+}
+
+.features-list li:hover {
+    padding-left: 10px;
+    color: var(--primary-blue);
+}
+
+/* Footer */
+.footer {
+    background: var(--primary-black);
+    border-top: 3px solid var(--primary-blue);
+    color: var(--light-gray);
+    padding: 4rem 0 2rem;
+    margin-top: 6rem;
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--gradient-primary);
+}
+
+/* Tables */
+.table {
+    color: var(--white);
+    background: var(--secondary-black);
+}
+
+.table th {
+    background: var(--tertiary-black);
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+.table td {
+    border-color: var(--tertiary-black);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background: rgba(0, 102, 255, 0.05);
+}
+
+/* Pagination */
+.pagination .page-link {
+    background: var(--secondary-black);
+    border-color: var(--tertiary-black);
+    color: var(--primary-blue);
+}
+
+.pagination .page-link:hover {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--gradient-blue);
+    border-color: var(--primary-blue);
+}
+
+/* Dropdown */
+.dropdown-menu {
+    background: var(--secondary-black);
+    border: 1px solid var(--tertiary-black);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dropdown-item {
+    color: var(--light-gray);
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.badge.bg-primary {
+    background: var(--gradient-blue) !important;
+}
+
+.badge.bg-success {
+    background: var(--gradient-green) !important;
+}
+
+/* Input Groups */
+.input-group .btn {
+    border-radius: 0 8px 8px 0;
+}
+
+.input-group .form-control {
+    border-radius: 8px 0 0 8px;
+}
+
+/* Loading Animation */
+.loading-spinner {
+    border: 3px solid var(--tertiary-black);
+    border-top: 3px solid var(--primary-blue);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Glow Effects */
+.glow-blue {
+    box-shadow: 0 0 20px rgba(0, 102, 255, 0.5);
+}
+
+.glow-green {
+    box-shadow: 0 0 20px rgba(0, 204, 102, 0.5);
+}
+
+/* Text Colors */
+.text-primary {
+    color: var(--primary-blue) !important;
+}
+
+.text-success {
+    color: var(--primary-green) !important;
+}
+
+.text-light {
+    color: var(--light-gray) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .search-section {
+        padding: 4rem 0;
+    }
+    
+    .account-card:hover {
+        transform: translateY(-5px) scale(1.01);
+    }
+    
+    .job-card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--secondary-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--light-blue);
+}
+
+/* Custom Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* External Links and Navigation Enhancements */
+a[onclick*="openInNewTab"] {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+a[onclick*="openInNewTab"]:hover {
+    transform: translateY(-1px);
+}
+
+a[onclick*="openInNewTab"] .fa-external-link-alt {
+    opacity: 0.6;
+    font-size: 0.8em;
+    transition: all 0.3s ease;
+}
+
+a[onclick*="openInNewTab"]:hover .fa-external-link-alt {
+    opacity: 1;
+    color: var(--light-blue);
+}
+
+/* Breadcrumb Styling */
+.breadcrumb {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    backdrop-filter: blur(10px);
+}
+
+.breadcrumb-item a {
+    color: var(--light-blue) !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--white) !important;
+    text-shadow: 0 0 10px rgba(51, 153, 255, 0.8);
+}
+
+.breadcrumb-item.active {
+    color: var(--white) !important;
+}
+
+/* Quick Navigation Buttons */
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-info {
+    border-width: 2px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--gradient-blue) !important;
+    border-color: transparent !important;
+    box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+}
+
+.btn-outline-secondary:hover {
+    background: var(--gradient-dark) !important;
+    border-color: var(--medium-gray) !important;
+    box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+}
+
+.btn-outline-info:hover {
+    background: linear-gradient(45deg, #17a2b8 0%, #20c997 100%) !important;
+    border-color: transparent !important;
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.4);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 102, 255, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 102, 255, 0);
+    }
+}
+
+.pulse-blue {
+    animation: pulse 2s infinite;
+}
